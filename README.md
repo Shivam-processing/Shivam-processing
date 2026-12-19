@@ -1,4 +1,4 @@
-<a href="https://github.com/Shivam-processing"><img src="./assets/banner.webp" alt="Shivam Gupta — Software Developer and Open Source Contributor" width="100%" /></a>
+<a href="https://github.com/Shivam-processing"><img src="./assets/banner-motion.gif" alt="Shivam Gupta — animated 3D pixel-cat banner, Software Developer and Open Source Contributor" width="100%" /></a>
 
 <p align="center">
   <b>B.Tech Information Technology · NSUT, Delhi · Class of 2028</b><br/>
