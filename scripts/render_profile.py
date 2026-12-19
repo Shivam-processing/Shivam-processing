@@ -34,8 +34,9 @@ JOKES = [
 
 def svg_start(width: int, height: int) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
-    <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#10152f"/><stop offset="1" stop-color="#07506a"/></linearGradient></defs>
-    <rect x="1" y="1" width="{width-2}" height="{height-2}" rx="16" fill="url(#bg)" stroke="#2a6583" stroke-width="1.5"/>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101127"/><stop offset=".55" stop-color="#222b51"/><stop offset="1" stop-color="#16465c"/></linearGradient><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="1.2" height="1.2" fill="#94b5e0" opacity=".14"/></pattern></defs>
+    <rect x="1" y="1" width="{width-2}" height="{height-2}" rx="16" fill="url(#bg)" stroke="#537c9b" stroke-width="1.5"/>
+    <rect x="8" y="8" width="{width-16}" height="{height-16}" rx="11" fill="url(#dots)"/>
     '''
 
 def txt(x: float, y: float, value: object, size: int=16, color: str="#e6f1ff", weight: int=400, anchor: str="start") -> str:
@@ -45,71 +46,82 @@ def write(name: str, body: str) -> None:
     ASSETS.mkdir(exist_ok=True)
     (ASSETS / name).write_text(body + "</svg>\n", encoding="utf-8")
 
+def block(x: float,y: float,w: float,h: float,top: str,front: str,side: str) -> str:
+    """An original isometric voxel with top, left and right shading."""
+    return f'<path d="M{x} {y} l{w} {-w/2} {w} {w/2} {-w} {w/2} z" fill="{top}"/><path d="M{x} {y} l{w} {w/2} v{h} l{-w} {-w/2} z" fill="{front}"/><path d="M{x+w} {y+w/2} l{w} {-w/2} v{h} l{-w} {w/2} z" fill="{side}"/>'
+
 def stats_card(cards: list[tuple[str, int]], title: str, note: str) -> None:
-    s = svg_start(960, 180) + txt(28, 34, title, 20, weight=700)
-    for i, (label, number) in enumerate(cards):
-        left = 28+i*304
-        s += f'<rect x="{left}" y="51" width="290" height="89" rx="11" fill="#0c253a" stroke="#30748a"/>'
-        s += txt(left+16, 82, label, 15, "#9fcee1")
-        s += txt(left+16, 119, number, 32, "#e6f8ff", 700)
-    s += txt(28, 161, note, 12, "#a7c9db")
-    write("stats.svg", s)
+    s = svg_start(960, 214) + txt(24, 30, title, 19, weight=700)
+    s += txt(936,30,"PUBLIC PULL REQUESTS",11,"#a6b6cf",600,"end")
+    palettes=[("#6be4e2","#267b99","#184c76"),("#b2f2c6","#318f77","#155a54"),("#c7acff","#7054af","#3a3678")]
+    for i,(label,number) in enumerate(cards):
+        x=24+i*307; top,front,side=palettes[i]
+        s += f'<rect x="{x}" y="46" width="298" height="116" rx="10" fill="#111b32" stroke="{front}" stroke-width="1.1"/>'
+        s += f'<rect x="{x+12}" y="60" width="3" height="12" rx="1" fill="{top}"/>'
+        s += txt(x+23,71,label.upper(),13,"#b4c8dc",600)
+        s += txt(x+22,119,f"{number:,}",38,"#f0f8fc",700)
+        if i==1 and cards[0][1]:
+            s += txt(x+23,144,"Merged into base branch",12,top,600)
+        elif i==2:
+            s += txt(x+23,144,"Awaiting resolution",12,top,600)
+        else:
+            s += txt(x+23,144,"Across public repositories",12,top,600)
+        # Different voxel shapes echo the three game stations.
+        s += block(x+222,115,22,15,front,side,"#121d35")
+        s += block(x+227,95,17,25,top,front,side)
+        if i==1:
+            s += f'<path d="M{x+235} 93l7 7 15 -17" fill="none" stroke="#e1fff0" stroke-width="4" stroke-linecap="square"/>'
+        elif i==2:
+            s += f'<rect x="{x+239}" y="72" width="8" height="8" fill="{top}"/>'
+    s += txt(24,185,note,12,"#b4c8dc")
+    s += txt(936,185,"Counts update daily",12,"#8dded7",600,"end")
+    write("stats.svg",s)
 
 def mood_card(day: datetime) -> None:
     rng = random.Random(day.date().isoformat() + USER)
     joke = rng.choice(JOKES)
-    s = svg_start(960, 135)
-    s += '<g transform="translate(22 16) scale(4)">'
-    # Original low-resolution peach pixel cat, with subtle depth.
-    pixels = [
-        ("#985c50", [(4,3),(9,3),(3,4),(10,4),(3,5),(10,5),(2,6),(11,6),(2,7),(11,7),(2,8),(11,8),(3,9),(10,9),(4,10),(5,10),(6,10),(7,10),(8,10),(9,10)]),
-        ("#ffb781", [(4,4),(5,5),(8,5),(9,4),*[(x,y) for x in range(3,11) for y in range(6,9)],*[(x,9) for x in range(4,10)]]),
-        ("#ffd8ad", [(5,8),(6,8),(7,8),(8,8),(5,9),(6,9),(7,9),(8,9)]),
-        ("#ed886e", [(4,5),(9,5),(6,8),(7,8)]),
-        ("#dc875f", [(5,11),(6,11),(7,11),(8,11),(4,12),(5,12),(6,12),(7,12),(8,12),(9,12),(4,13),(5,13),(6,13),(7,13),(8,13),(9,13),(10,12),(11,12),(12,11),(12,10)]),
-        ("#ffd8ad", [(5,13),(8,13),(12,10)]),
-    ]
-    for color, coords in pixels:
-        for x,y in coords:
-            s += f'<rect x="{x*1.65}" y="{y*1.65}" width="1.65" height="1.65" fill="{color}"/>'
-    for x in (4,9):
-        s += f'<rect x="{x*1.65}" y="11.55" width="1.65" height="1.65" fill="#22263d"><animate attributeName="height" values="1.65;1.65;0.25;1.65;1.65" keyTimes="0;0.85;0.88;0.92;1" dur="6s" repeatCount="indefinite"/></rect>'
-    s += '</g>'
-    s += txt(142, 37, "PIXEL CAT  /  DAILY MOOD", 13, "#77d9f5", 700)
-    s += txt(142, 76, joke, 20, "#f0f7ff", 600)
-    s += txt(142, 107, day.strftime("%d %b %Y") + "  ·  A small dose of developer humor", 13, "#a4ccdf")
-    write("mood.svg", s)
+    moods=[("DEBUG MODE","#8ce4ec"),("BUILD MODE","#a9eec8"),("COFFEE MODE","#ffc17a"),("REVIEW MODE","#c1a9ff")]
+    mood,accent=rng.choice(moods)
+    s=svg_start(960,146)+f'<rect x="19" y="19" width="108" height="108" rx="12" fill="#111b32" stroke="{accent}" opacity=".94"/>'
+    # Original voxel companion portrait. The daily mood picks a color and expression.
+    s += block(31,99,42,9,"#466b95","#25395e","#182540")
+    s += block(52,80,21,18,"#ffbf76","#ca7549","#925238")
+    s += block(48,45,25,33,"#ffcc8b","#ed9760","#b76649")
+    s += block(48,29,7,12,"#f9b56f","#df885d","#9e5443")+block(73,29,7,12,"#f9b56f","#e88f5d","#9e5443")
+    # Front face of cat, eyes and cream muzzle rendered as crisp pixel shapes.
+    s += '<path d="M48 57l25 12v19L48 76z" fill="#ffe0a8"/><path d="M53 57l5 2v6l-5 -2zm11 5l5 2v6l-5 -2z" fill="#17213b"/><path d="M59 69l5 2v3l-5 -2z" fill="#c66c70"/>'
+    s += txt(150,36,"cat.log  /  "+mood,13,accent,700)
+    s += txt(150,79,joke,20,"#f1f7ff",600)
+    s += txt(150,112,day.strftime("%d %b %Y")+"  ·  New mode and developer joke every day",13,"#a4ccdf")
+    write("mood.svg",s)
 
 def empty_activity() -> None:
-    s = svg_start(960, 100) + txt(28, 34, "3D contribution field", 20, weight=700)
-    s += txt(28, 67, "Waiting for the first successful GitHub contribution-calendar refresh.", 15, "#afd5e6")
-    write("activity.svg", s)
+    s=svg_start(960,100)+txt(24,34,"Contribution world",20,weight=700)
+    s+=txt(24,67,"Waiting for the first successful GitHub contribution-calendar refresh.",15,"#afd5e6")
+    write("activity.svg",s)
 
 def graph_card(weeks: list[dict], total: int) -> None:
-    s = svg_start(960, 230) + txt(28, 34, "3D contribution field", 20, weight=700)
-    s += txt(932,34,f"{total:,} contributions in calendar",14,"#b5eaf5",600,"end")
-    # Each bar's height is log-scaled, so zero activity stays visibly zero.
-    # Fixed 53-week footprint; bottom rows are drawn last to preserve occlusion.
-    cells = []
-    for w, week in enumerate(weeks[:54]):
+    s=svg_start(960,248)+txt(24,31,"Contribution world",19,weight=700)
+    s+=txt(936,31,f"{total:,} contributions in calendar",15,"#abf0df",700,"end")
+    s+=txt(24,53,"A voxel map of the GitHub contribution calendar",12,"#b4c8dc")
+    cells=[]; last_month=None
+    for w,week in enumerate(weeks[:54]):
         for day in week["contributionDays"][:7]:
-            dt = datetime.strptime(day["date"], "%Y-%m-%d")
-            d = (dt.weekday()+1)%7
+            dt=datetime.strptime(day["date"],"%Y-%m-%d");d=(dt.weekday()+1)%7
             cells.append((w,d,int(day["contributionCount"]),day["date"]))
+        if week["contributionDays"]:
+            dt=datetime.strptime(week["contributionDays"][0]["date"],"%Y-%m-%d")
+            if dt.month!=last_month:
+                if w<52: s+=txt(27+w*16,77,dt.strftime("%b"),10,"#a6b6cf")
+                last_month=dt.month
     for w,d,count,date in sorted(cells,key=lambda c:(c[1],c[0])):
-        x = 34+w*15+d*6
-        y = 132+d*10
-        h = min(59,round(9*math.log2(count+1))) if count else 0
-        top = "#42b2c6" if count else "#244b5a"
-        front = "#197689" if count else "#193742"
-        right = "#145365" if count else "#122c36"
-        s += f'<g><title>{escape(date)}: {count} contributions</title>'
-        s += f'<path d="M{x} {y-h} l9 -4 l8 4 -9 4 z" fill="{top}"/>'
-        if h:
-            s += f'<path d="M{x} {y-h} l8 4 v{h} l-8 -4 z" fill="{front}"/>'
-            s += f'<path d="M{x+8} {y-h+4} l9 -4 v{h} l-9 4 z" fill="{right}"/>'
-        s += '</g>'
-    s += txt(28,215,"One tile per day • taller bars = more contributions (log-scaled) • GitHub contribution calendar",12,"#a7c9db")
+        x=28+w*16+d*5.0;y=148+d*10
+        h=min(59,round(9*math.log2(count+1))) if count else 0
+        colors=("#3d4c76","#242d4a","#1d2643") if not count else (("#a88cfa","#6750b2","#3b386e") if count<3 else ("#7ee3e3","#2e91b4","#1d5c85") if count<7 else ("#aff8cd","#4dbaa0","#23785d"))
+        s+=f'<g><title>{escape(date)}: {count} contributions</title>'+block(x,y-h,7.6,h+1,*colors)+'</g>'
+    s+=txt(24,230,"One tile per day • height is log-scaled",12,"#b4c8dc")
+    for i,(col,label) in enumerate([("#3d4c76","0"),("#a88cfa","1–2"),("#7ee3e3","3–6"),("#aff8cd","7+")]):
+        x=665+i*69;s+=f'<rect x="{x}" y="220" width="11" height="11" rx="2" fill="{col}"/>'+txt(x+16,230,label,12,"#cbd8ee")
     write("activity.svg",s)
 
 def request(endpoint: str, token: str, payload: dict|None=None) -> dict:

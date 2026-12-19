@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="254" viewBox="0 0 960 254">
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101127"/><stop offset=".55" stop-color="#222b51"/><stop offset="1" stop-color="#16465c"/></linearGradient><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="1.2" height="1.2" fill="#94b5e0" opacity=".14"/></pattern>
+ <g id="tile"><path d="M0 22L26 9l26 13-26 13z" fill="#324e73"/><path d="M0 22l26 13v12L0 34z" fill="#20314e"/><path d="M26 35l26-13v12L26 47z" fill="#17243e"/></g></defs>
+ <rect x="1" y="1" width="958" height="252" rx="16" fill="url(#bg)" stroke="#537c9b" stroke-width="1.5"/>
+ <rect x="8" y="8" width="944" height="238" rx="11" fill="url(#dots)"/>
+ <g font-family="Arial,Helvetica,sans-serif">
+  <text x="24" y="30" font-size="19" font-weight="700" fill="#e6f1ff">Skill inventory</text>
+  <g transform="translate(24 45)">
+   <rect width="448" height="88" rx="10" fill="#111b32" stroke="#34798e"/>
+   <g transform="translate(14 18)"><use href="#tile"/><path d="M9 12L26 4l17 8-17 9z" fill="#9dece5"/><path d="M9 12l17 9v15L9 27z" fill="#338da2"/><path d="M26 21l17-9v15l-17 9z" fill="#216079"/><path d="M15 13l11-5 11 5-11 5z" fill="#14374a"/></g>
+   <text x="82" y="27" font-size="15" font-weight="700" fill="#8beee2">SYSTEMS &amp; LANGUAGES</text>
+   <text x="82" y="52" font-size="15" fill="#e5effd">C++ · Python · JavaScript · TypeScript</text>
+   <text x="82" y="72" font-size="13" fill="#abc0d9">Qt · CMake · Git · GitHub</text>
+  </g>
+  <g transform="translate(488 45)">
+   <rect width="448" height="88" rx="10" fill="#111b32" stroke="#7156a8"/>
+   <g transform="translate(14 17)"><use href="#tile"/><path d="M7 3l37 8v28L7 31z" fill="#8067bf"/><path d="M7 3l37 8 5-4L12 0z" fill="#c4a6f6"/><path d="M44 11l5-4v28l-5 4z" fill="#483b7b"/><path d="M11 9l29 6v18l-29-6z" fill="#1b2444"/><path d="M16 18l5-2-5-4m6 13 4-5 5 3" stroke="#b4e5f3" stroke-width="2" fill="none"/></g>
+   <text x="82" y="27" font-size="15" font-weight="700" fill="#c5b1ff">WEB ENGINEERING</text>
+   <text x="82" y="52" font-size="15" fill="#e5effd">React · Angular · Node.js · Express</text>
+   <text x="82" y="72" font-size="13" fill="#abc0d9">MongoDB · REST APIs</text>
+  </g>
+  <g transform="translate(24 148)">
+   <rect width="448" height="88" rx="10" fill="#111b32" stroke="#3b927b"/>
+   <g transform="translate(14 18)"><use href="#tile"/><path d="M7 5l37 8v28L7 33z" fill="#2c8977"/><path d="M7 5l37 8 5-4L12 1z" fill="#9ce9bf"/><path d="M44 13l5-4v28l-5 4z" fill="#1c5c59"/><path d="M12 11l27 6v18l-27-6z" fill="#132b38"/><path d="M17 23l7 6 11-11" stroke="#9bf3c6" stroke-width="3" fill="none"/></g>
+   <text x="82" y="27" font-size="15" font-weight="700" fill="#a9edc3">TESTING &amp; QUALITY</text>
+   <text x="82" y="52" font-size="15" fill="#e5effd">Playwright · GoogleTest</text>
+   <text x="82" y="72" font-size="13" fill="#abc0d9">CI workflows · debugging · regression tests</text>
+  </g>
+  <g transform="translate(488 148)">
+   <rect width="448" height="88" rx="10" fill="#111b32" stroke="#af8052"/>
+   <g transform="translate(14 17)"><use href="#tile"/><path d="M10 20L26 6l18 17M10 20l16 13 18-10M26 6v27" fill="none" stroke="#dcaa68" stroke-width="3"/><g fill="#f9ce8e"><rect x="6" y="16" width="8" height="8"/><rect x="22" y="2" width="8" height="8"/><rect x="40" y="19" width="8" height="8"/><rect x="22" y="29" width="8" height="8"/></g></g>
+   <text x="82" y="27" font-size="15" font-weight="700" fill="#f6cc91">MACHINE LEARNING &amp; DATA</text>
+   <text x="82" y="52" font-size="15" fill="#e5effd">LangChain · FAISS · scikit-learn</text>
+   <text x="82" y="72" font-size="13" fill="#abc0d9">MLflow · ZenML</text>
+  </g>
+ </g>
+</svg>
